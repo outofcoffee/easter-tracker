@@ -33,12 +33,10 @@ jobs:
       run: npm test
     
     - name: Build
-      run: npm run build
+      run: npm run build:easter
       env:
         # set the base prefix for GitHub Pages
         GITHUB_PAGES: true
-        # Google Analytics (GA4) measurement ID for easterbunny.live
-        VITE_GA_MEASUREMENT_ID: G-RQT7NLFSF9
     
     - name: Setup Pages
       uses: actions/configure-pages@v4
