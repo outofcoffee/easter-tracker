@@ -88,7 +88,7 @@ export const christmasConfig: HolidayConfig = {
   },
 
   assets: {
-    characterImage: '/assets/santa-sleigh-100.png',
+    characterImage: `${import.meta.env.BASE_URL}assets/santa-sleigh-100.png`,
     characterAlt: 'Santa Claus',
     themeColor: '#DC143C',
   },

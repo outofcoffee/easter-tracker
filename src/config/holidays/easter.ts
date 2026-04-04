@@ -87,7 +87,7 @@ export const easterConfig: HolidayConfig = {
   },
 
   assets: {
-    characterImage: '/assets/icons8-easter-bunny-100.png',
+    characterImage: `${import.meta.env.BASE_URL}assets/icons8-easter-bunny-100.png`,
     characterAlt: 'Easter Bunny',
     themeColor: '#f3eac3',
   },
