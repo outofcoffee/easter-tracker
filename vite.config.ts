@@ -26,12 +26,15 @@ const holidayConfigs = {
 const holidayMode = (process.env.VITE_HOLIDAY_MODE || 'easter') as keyof typeof holidayConfigs;
 const holidayConfig = holidayConfigs[holidayMode] || holidayConfigs.easter;
 
+// Google Analytics measurement ID (optional). When unset, no GA snippet is injected.
+const gaMeasurementId = process.env.VITE_GA_MEASUREMENT_ID;
+
 // Plugin to transform HTML with holiday-specific values
 function holidayHtmlPlugin(): Plugin {
   return {
     name: 'holiday-html-plugin',
     transformIndexHtml(html) {
-      return html
+      let result = html
         .replace(/<title>.*<\/title>/, `<title>${holidayConfig.title}</title>`)
         .replace(
           /<meta name="description" content="[^"]*"/,
@@ -41,6 +44,20 @@ function holidayHtmlPlugin(): Plugin {
           /<meta name="theme-color" content="[^"]*"/,
           `<meta name="theme-color" content="${holidayConfig.themeColor}"`
         );
+
+      // Inject Google Analytics (GA4) snippet if a valid measurement ID is provided.
+      if (gaMeasurementId && /^[A-Za-z0-9-]+$/.test(gaMeasurementId)) {
+        const gaSnippet = `<script async src="https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '${gaMeasurementId}');
+    </script>`;
+        result = result.replace('</head>', `    ${gaSnippet}\n  </head>`);
+      }
+
+      return result;
     },
   };
 }

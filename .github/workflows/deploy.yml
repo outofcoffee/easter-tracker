@@ -33,7 +33,7 @@ jobs:
       run: npm test
     
     - name: Build
-      run: npm run build
+      run: npm run build:easter
       env:
         # set the base prefix for GitHub Pages
         GITHUB_PAGES: true
