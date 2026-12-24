@@ -93,6 +93,10 @@ export const christmasConfig: HolidayConfig = {
   assets: {
     characterImage: `${import.meta.env.BASE_URL}assets/santa-sleigh-100.png`,
     characterAlt: 'Santa Claus',
+    backingTrack: {
+      src: `${import.meta.env.BASE_URL}assets/santa-sleigh-path.mp3`,
+      title: "Santa's Sleigh Path",
+    },
     themeColor: '#DC143C',
   },
 
