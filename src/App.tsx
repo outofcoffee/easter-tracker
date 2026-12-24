@@ -88,7 +88,7 @@ function App() {
   if (loading) {
     return (
       <div
-        className="min-h-screen flex flex-col"
+        className="min-h-screen flex flex-col compact-landscape:h-dvh compact-landscape:min-h-0 compact-landscape:overflow-hidden"
         style={{ background: holidayColors.gradient }}
       >
         <Header />
@@ -120,18 +120,39 @@ function App() {
 
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="min-h-screen flex flex-col compact-landscape:h-dvh compact-landscape:min-h-0 compact-landscape:overflow-hidden"
       style={{ background: holidayColors.gradient }}
     >
-      <Header />
+      {/* On wide landscape screens the title overlays the map instead of
+          sitting in a header bar above it (see the map title overlay below). */}
+      <div className={isHolidayDay ? 'wide-landscape:hidden' : undefined}>
+        <Header />
+      </div>
 
-      <main className="flex-1 container mx-auto px-4 py-6 max-w-7xl">
+      <main className="flex-1 container mx-auto px-4 py-6 max-w-7xl compact-landscape:flex compact-landscape:min-h-0 compact-landscape:max-w-none compact-landscape:py-3">
         {isHolidayDay ? (
-          <div className="space-y-6">
+          // On short landscape viewports (e.g. iPad held sideways) the map and
+          // the info panels sit side by side and fill the viewport height, so
+          // nothing is pushed below the fold. Taller/portrait screens keep the
+          // stacked layout.
+          <div className="space-y-6 compact-landscape:flex compact-landscape:flex-1 compact-landscape:min-h-0 compact-landscape:gap-4 compact-landscape:space-y-0">
             {/* Hero Map Section */}
-            <div className="relative h-[60vh] min-h-[400px] max-h-[600px]">
+            <div className="relative h-[60vh] min-h-[400px] max-h-[600px] compact-landscape:h-auto compact-landscape:min-h-0 compact-landscape:max-h-none compact-landscape:flex-1">
               <div className="h-full rounded-3xl overflow-hidden shadow-2xl relative z-0">
                 <Map />
+              </div>
+
+              {/* Title overlay — on wide landscape screens the title sits on
+                  the map itself instead of a header bar. pointer-events-none
+                  keeps the map draggable underneath; map-title-halo keeps the
+                  letters legible against the tiles. */}
+              <div className="hidden wide-landscape:block absolute top-4 left-1/2 -translate-x-1/2 z-10 w-max max-w-[90%] px-6 text-center pointer-events-none">
+                <h1
+                  className="font-title font-bold text-3xl map-title-halo"
+                  style={{ color: holidayColors.dark }}
+                >
+                  {holidayMessages.title}
+                </h1>
               </div>
 
               {/* Floating Status Banner */}
@@ -181,17 +202,11 @@ function App() {
               )}
             </div>
 
-            {/* Info Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {/* Progress Card */}
-              <ProgressTracker />
-
-              {/* Location Card */}
-              <LocationInfo />
-
+            {/* Info Cards Grid — becomes a fixed-width scrollable column beside the map */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 compact-landscape:flex compact-landscape:flex-col compact-landscape:w-[380px] compact-landscape:shrink-0 compact-landscape:min-h-0 compact-landscape:overflow-y-auto compact-landscape:[&>*]:shrink-0">
               {/* Fun Fact / Joke Card */}
               <div
-                className="glass-card p-6 fact-card"
+                className="glass-card p-6 fact-card compact-landscape:p-4"
                 style={
                   {
                     '--fact-accent': holidayColors.primary,
@@ -236,10 +251,16 @@ function App() {
                   </div>
                 )}
               </div>
+
+              {/* Location Card */}
+              <LocationInfo />
+
+              {/* Progress Card */}
+              <ProgressTracker />
             </div>
           </div>
         ) : (
-          <div className="glass-card-solid overflow-hidden">
+          <div className="glass-card-solid overflow-hidden compact-landscape:flex-1 compact-landscape:flex compact-landscape:items-center compact-landscape:justify-center compact-landscape:overflow-y-auto">
             <OffSeasonCharacter />
           </div>
         )}

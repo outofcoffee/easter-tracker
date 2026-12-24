@@ -6,7 +6,7 @@ const ProgressTracker = () => {
   const { itemsDelivered, completionPercentage, currentPosition } = useTracker();
 
   return (
-    <div className="glass-card p-6">
+    <div className="glass-card p-6 compact-landscape:p-4">
       <h2
         className="text-xl font-title font-semibold mb-5 flex items-center gap-2"
         style={{ color: holidayColors.dark }}

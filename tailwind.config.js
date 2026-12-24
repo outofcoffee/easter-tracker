@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -44,5 +46,22 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      // Slim header chrome on any wide landscape screen (desktops, laptops,
+      // landscape tablets) so the title block keeps a small vertical footprint.
+      addVariant(
+        'wide-landscape',
+        '@media (orientation: landscape) and (min-width: 1024px)'
+      );
+      // Side-by-side dashboard layout for width-rich, height-poor viewports
+      // (landscape tablets, laptops, short browser windows). Portrait and tall
+      // desktop viewports keep the stacked layout. Tune max-height to include
+      // larger devices (e.g. 1024 would also catch iPad Pro 12.9" landscape).
+      addVariant(
+        'compact-landscape',
+        '@media (orientation: landscape) and (min-width: 1024px) and (max-height: 950px)'
+      );
+    }),
+  ],
 };
