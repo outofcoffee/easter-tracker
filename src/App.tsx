@@ -144,11 +144,12 @@ function App() {
 
               {/* Title overlay — on wide landscape screens the title sits on
                   the map itself instead of a header bar. pointer-events-none
-                  keeps the map draggable underneath; map-title-halo keeps the
-                  letters legible against the tiles. */}
-              <div className="hidden wide-landscape:block absolute top-4 left-1/2 -translate-x-1/2 z-10 w-max max-w-[90%] px-6 text-center pointer-events-none">
+                  keeps the map draggable underneath. The frosted pill (rather
+                  than a text-shadow halo) stays legible over any tile and
+                  survives color-inverting dark-mode extensions. */}
+              <div className="hidden wide-landscape:block absolute top-4 left-1/2 -translate-x-1/2 z-10 max-w-[90%] text-center pointer-events-none">
                 <h1
-                  className="font-title font-bold text-3xl map-title-halo"
+                  className="font-title font-bold text-3xl inline-block rounded-full px-6 py-2 bg-white/75 backdrop-blur-md shadow-lg"
                   style={{ color: holidayColors.dark }}
                 >
                   {holidayMessages.title}
@@ -203,7 +204,7 @@ function App() {
             </div>
 
             {/* Info Cards Grid — becomes a fixed-width scrollable column beside the map */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 compact-landscape:flex compact-landscape:flex-col compact-landscape:w-[380px] compact-landscape:shrink-0 compact-landscape:min-h-0 compact-landscape:overflow-y-auto compact-landscape:[&>*]:shrink-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 compact-landscape:flex compact-landscape:flex-col compact-landscape:w-[428px] compact-landscape:shrink-0 compact-landscape:min-h-0 compact-landscape:overflow-y-auto compact-landscape:p-6 compact-landscape:[&>*]:shrink-0">
               {/* Fun Fact / Joke Card */}
               <div
                 className="glass-card p-6 fact-card compact-landscape:p-4"
