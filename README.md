@@ -140,6 +140,7 @@ Example: `http://localhost:3000/?mock_time=2025-12-25T12:30:00Z&debug=true`
    ```
 
 2. Edit the `.env` file to set:
+   - `VITE_CARTO_API_KEY`: CARTO basemaps API key — **required for the map to load** (free key at [carto.com/basemaps/apikey](https://carto.com/basemaps/apikey/); without it, tiles show "API KEY REQUIRED")
    - `VITE_MOCK_TIME`: Set specific date AND time
    - `VITE_MOCK_DATE`: Set only the date
    - `VITE_HOLIDAY_MODE`: Set to `easter` or `christmas`

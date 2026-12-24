@@ -5,6 +5,7 @@ import { useTracker } from '../../hooks/useTracker';
 import HolidayCharacter from '../CharacterSprite/HolidayCharacter';
 import { DEFAULT_MAP_ZOOM } from '../../types';
 import logger from '../../utils/logger';
+import { buildCartoTileUrl } from '../../utils/tileUtils';
 import 'leaflet/dist/leaflet.css';
 
 // Add a class to the map container for targeting with CSS
@@ -84,6 +85,16 @@ const Map = () => {
   const { currentPosition, viewerLocation } = useTracker();
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // CARTO basemaps require an API key; without one, tiles render as
+  // "API KEY REQUIRED" placeholders. Warn once so the gap is visible.
+  useEffect(() => {
+    if (!import.meta.env.VITE_CARTO_API_KEY) {
+      logger.warn(
+        'VITE_CARTO_API_KEY is not set: CARTO map tiles require a free API key from https://carto.com/basemaps/apikey/ — the map will not load without it.'
+      );
+    }
+  }, []);
   
   // Default position (middle of the world)
   const defaultPosition: [number, number] = [0, 0];
@@ -132,7 +143,7 @@ const Map = () => {
       >
         <MapInitializer />
         <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          url={buildCartoTileUrl(import.meta.env.VITE_CARTO_API_KEY)}
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
           minZoom={MIN_ZOOM}
           maxZoom={MAX_ZOOM}
