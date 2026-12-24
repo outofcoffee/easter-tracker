@@ -166,6 +166,14 @@ export interface DateConfig {
   calculationAlgorithm?: 'easter';
 }
 
+/** Optional music that can loop behind the tracker UI. */
+export interface BackingTrackAsset {
+  /** Same-origin URL, including the Vite base path. */
+  src: string;
+  /** Track name used in the playback control's accessible label. */
+  title: string;
+}
+
 /**
  * Asset paths for the holiday
  */
@@ -179,6 +187,9 @@ export interface HolidayAssets {
    * Character image alt text
    */
   characterAlt: string;
+
+  /** Optional backing music for this holiday. */
+  backingTrack?: BackingTrackAsset;
 
   /**
    * Favicon path (optional, will use default if not specified)
