@@ -2,22 +2,22 @@ import { holidayMessages, holidayColors } from '../../config';
 
 const Footer = () => {
   return (
-    <footer className="py-6 px-4 text-center">
-      <div className="max-w-4xl mx-auto">
+    <footer className="py-6 px-4 text-center compact-landscape:py-2">
+      <div className="max-w-4xl mx-auto compact-landscape:flex compact-landscape:items-center compact-landscape:justify-center compact-landscape:gap-4">
         <p
-          className="font-title text-lg font-semibold mb-1"
+          className="font-title text-lg font-semibold mb-1 compact-landscape:mb-0 compact-landscape:text-base"
           style={{ color: holidayColors.dark }}
         >
           {holidayMessages.footerGreeting}
         </p>
-        <p className="text-sm text-gray-500 mb-3">
+        <p className="text-sm text-gray-500 mb-3 compact-landscape:hidden">
           {holidayMessages.footerDescription}
         </p>
         <a
           href="https://github.com/outofcoffee/holiday-tracker"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all hover:scale-105 compact-landscape:px-3 compact-landscape:py-1"
           style={{
             backgroundColor: `${holidayColors.dark}10`,
             color: holidayColors.dark,
@@ -32,7 +32,7 @@ const Footer = () => {
           </svg>
           View on GitHub
         </a>
-        <p className="text-xs text-gray-400 mt-4">
+        <p className="text-xs text-gray-400 mt-4 compact-landscape:mt-0">
           © {new Date().getFullYear()} Holiday Tracker
         </p>
       </div>

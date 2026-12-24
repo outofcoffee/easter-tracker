@@ -115,7 +115,7 @@ const LocationInfo = () => {
   // Handle prompt permission or loading state
   if (!viewerLocation) {
     return (
-      <div className="glass-card p-6">
+      <div className="glass-card p-6 compact-landscape:p-4">
         <h2
           className="text-xl font-title font-semibold mb-4 flex items-center gap-2"
           style={{ color: holidayColors.dark }}
@@ -145,7 +145,7 @@ const LocationInfo = () => {
   // If we have location but no nearest city yet
   if (!viewerLocation.nearestCity) {
     return (
-      <div className="glass-card p-6">
+      <div className="glass-card p-6 compact-landscape:p-4">
         <h2
           className="text-xl font-title font-semibold mb-4 flex items-center gap-2"
           style={{ color: holidayColors.dark }}
@@ -164,7 +164,7 @@ const LocationInfo = () => {
   }
 
   return (
-    <div className="glass-card p-6">
+    <div className="glass-card p-6 compact-landscape:p-4">
       <h2
         className="text-xl font-title font-semibold mb-4 flex items-center gap-2"
         style={{ color: holidayColors.dark }}
