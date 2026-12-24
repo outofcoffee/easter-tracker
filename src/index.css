@@ -39,11 +39,6 @@ body {
     transition: all 0.3s ease;
   }
 
-  .glass-card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
-  }
-
   .glass-card-solid {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(12px);
@@ -92,20 +87,36 @@ body {
     100% { background-position: -200% 0; }
   }
 
-  /* Fun Fact Card Accent */
+  /* Fun Fact Card Accent: soft glow all around, tinted with the holiday colour.
+     Breathes gently between a dim and bright phase. */
   .fact-card {
     position: relative;
-    overflow: hidden;
+    box-shadow:
+      var(--glass-shadow),
+      0 0 14px color-mix(in srgb, var(--fact-accent, #FFB6C1) 50%, transparent),
+      0 0 44px color-mix(in srgb, var(--fact-accent, #FFB6C1) 60%, transparent);
+    animation: fact-glow-pulse 3.2s ease-in-out infinite;
   }
 
-  .fact-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4px;
-    height: 100%;
-    border-radius: 4px 0 0 4px;
+  @keyframes fact-glow-pulse {
+    0%, 100% {
+      box-shadow:
+        var(--glass-shadow),
+        0 0 12px color-mix(in srgb, var(--fact-accent, #FFB6C1) 35%, transparent),
+        0 0 34px color-mix(in srgb, var(--fact-accent, #FFB6C1) 40%, transparent);
+    }
+    50% {
+      box-shadow:
+        var(--glass-shadow),
+        0 0 18px color-mix(in srgb, var(--fact-accent, #FFB6C1) 60%, transparent),
+        0 0 52px color-mix(in srgb, var(--fact-accent, #FFB6C1) 70%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fact-card {
+      animation: none;
+    }
   }
 
   /* Status Banner */

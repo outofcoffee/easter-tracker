@@ -198,10 +198,6 @@ function App() {
                   } as React.CSSProperties
                 }
               >
-                <div
-                  className="absolute top-0 left-0 w-1 h-full rounded-l-xl"
-                  style={{ backgroundColor: holidayColors.primary }}
-                />
                 <CountdownRing
                   deadline={deadline}
                   totalDuration={SWAP_MS}
