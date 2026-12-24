@@ -6,13 +6,25 @@ import ProgressTracker from './components/ProgressTracker/ProgressTracker';
 import LocationInfo from './components/LocationInfo/LocationInfo';
 import DebugInfo from './components/UI/DebugInfo';
 import OffSeasonCharacter from './components/UI/OffSeasonCharacter';
+import CountdownRing from './components/UI/CountdownRing';
+import type { PausedSnapshot } from './components/UI/CountdownRing';
 import { useTracker } from './hooks/useTracker';
-import { getRandomFact, holidayMessages, holidayColors, holidaySleepingDecorations } from './config';
+import { getRandomFact, getRandomJoke, holidayMessages, holidayColors, holidaySleepingDecorations } from './config';
+import type { HolidayFact, HolidayJoke } from './config';
+
+type ContentItem =
+  | { type: 'fact'; content: HolidayFact }
+  | { type: 'joke'; content: HolidayJoke };
+
+const SWAP_MS = 30000;
 
 function App() {
   const { currentPosition, isHolidayDay } = useTracker();
   const [loading, setLoading] = useState(true);
-  const [fact, setFact] = useState(getRandomFact());
+  const [currentContent, setCurrentContent] = useState<ContentItem>({ type: 'fact', content: getRandomFact() });
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [deadline, setDeadline] = useState(() => Date.now() + SWAP_MS);
+  const [pausedInfo, setPausedInfo] = useState<PausedSnapshot | null>(null);
 
   // Set CSS custom properties for theming
   useEffect(() => {
@@ -28,14 +40,50 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Change fact every 30 seconds
+  // Alternate between facts and jokes every 30s. Revealing a joke answer
+  // restarts the countdown so the answer gets a full interval of reading time.
+  // The deadline drives both the swap and the countdown ring so they stay
+  // in sync; handlers move the deadline on reveal/resume, and while paused
+  // the remaining time is frozen in pausedInfo and no timer is scheduled.
   useEffect(() => {
-    const interval = setInterval(() => {
-      setFact(getRandomFact());
-    }, 30000);
+    if (pausedInfo) return;
+    const delay = Math.max(0, deadline - Date.now());
+    const timeout = setTimeout(() => {
+      if (currentContent.type === 'fact') {
+        setCurrentContent({ type: 'joke', content: getRandomJoke() });
+      } else {
+        setCurrentContent({ type: 'fact', content: getRandomFact() });
+      }
+      setShowAnswer(false);
+      setDeadline(Date.now() + SWAP_MS);
+    }, delay);
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearTimeout(timeout);
+  }, [deadline, currentContent, pausedInfo]);
+
+  const togglePause = () => {
+    if (pausedInfo) {
+      // Resume: continue from the frozen remaining time
+      setDeadline(Date.now() + pausedInfo.remainingMs);
+      setPausedInfo(null);
+    } else {
+      // Pause: freeze the remaining time and suspend the swap timer
+      setPausedInfo({
+        remainingMs: Math.max(0, deadline - Date.now()),
+        totalMs: SWAP_MS,
+      });
+    }
+  };
+
+  const handleReveal = () => {
+    setShowAnswer(true);
+    // Restart the countdown so the answer gets a full interval of reading time
+    if (pausedInfo) {
+      setPausedInfo({ remainingMs: SWAP_MS, totalMs: SWAP_MS });
+    } else {
+      setDeadline(Date.now() + SWAP_MS);
+    }
+  };
 
   if (loading) {
     return (
@@ -55,7 +103,11 @@ function App() {
             >
               {holidayMessages.loadingMessage}
             </h2>
-            <p className="text-gray-600 italic leading-relaxed">{fact.text}</p>
+            <p className="text-gray-600 italic leading-relaxed">
+              {currentContent.type === 'fact'
+                ? currentContent.content.text
+                : `${currentContent.content.question} ${currentContent.content.answer}`}
+            </p>
             <div className="mt-6 flex justify-center">
               <div className="spinner" style={{ color: holidayColors.primary }} />
             </div>
@@ -137,7 +189,7 @@ function App() {
               {/* Location Card */}
               <LocationInfo />
 
-              {/* Fun Fact Card */}
+              {/* Fun Fact / Joke Card */}
               <div
                 className="glass-card p-6 fact-card"
                 style={
@@ -150,14 +202,43 @@ function App() {
                   className="absolute top-0 left-0 w-1 h-full rounded-l-xl"
                   style={{ backgroundColor: holidayColors.primary }}
                 />
+                <CountdownRing
+                  deadline={deadline}
+                  totalDuration={SWAP_MS}
+                  pausedInfo={pausedInfo}
+                  color={holidayColors.primary}
+                  onToggle={togglePause}
+                />
                 <h2
-                  className="text-xl font-title font-semibold mb-4 flex items-center gap-2"
+                  className="text-xl font-title font-semibold mb-4 flex items-center gap-2 pr-10"
                   style={{ color: holidayColors.dark }}
                 >
-                  <span className="text-2xl">💡</span>
-                  {holidayMessages.funFactTitle}
+                  <span className="text-2xl">{currentContent.type === 'fact' ? '💡' : '😄'}</span>
+                  {currentContent.type === 'fact' ? holidayMessages.funFactTitle : holidayMessages.jokeTitle}
                 </h2>
-                <p className="text-gray-700 leading-relaxed italic">{fact.text}</p>
+                {currentContent.type === 'fact' ? (
+                  <p className="text-gray-700 leading-relaxed italic">{currentContent.content.text}</p>
+                ) : (
+                  <div className="space-y-3">
+                    <p className="text-gray-700 leading-relaxed font-medium">{currentContent.content.question}</p>
+                    {showAnswer ? (
+                      <p className="text-gray-700 leading-relaxed italic" style={{ color: holidayColors.primary }}>
+                        {currentContent.content.answer}
+                      </p>
+                    ) : (
+                      <button
+                        onClick={handleReveal}
+                        className="text-sm px-4 py-2 rounded-lg transition-colors"
+                        style={{
+                          backgroundColor: holidayColors.primary,
+                          color: 'white',
+                        }}
+                      >
+                        Reveal Answer
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>
