@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # Node.js dependencies (Vite + React + TypeScript app)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # Bundle routine production bumps into one PR
+      production-dependencies:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+      # Bundle routine dev tooling bumps (build, test, lint, CSS) into one PR
+      development-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+    # Major versions are left ungrouped so each gets its own PR for review,
+    # since they usually need code or config changes (e.g. ESLint 9, Vite 6).
+
+  # GitHub Actions used in .github/workflows (ci.yml, deploy.yml)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    # Action major versions (e.g. checkout@v5) stay as individual PRs.
