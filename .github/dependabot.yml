@@ -6,6 +6,17 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      # Peer-coupled families must move together on majors: Dependabot opens
+      # each major PR independently against main, so a lone react/react-dom/
+      # vite bump fails `npm ci` with ERESOLVE against the current pins.
+      # Scoped to majors only, so minors/patches still flow into the broad
+      # groups below and no dependency matches two groups for one update type.
+      react-family:
+        patterns: ["react", "react-dom", "react-leaflet", "@types/react", "@types/react-dom"]
+        update-types: ["major"]
+      vite-family:
+        patterns: ["vite", "@vitejs/plugin-react", "vitest", "@vitest/coverage-v8"]
+        update-types: ["major"]
       # Bundle routine production bumps into one PR
       production-dependencies:
         dependency-type: "production"
@@ -14,8 +25,8 @@ updates:
       development-dependencies:
         dependency-type: "development"
         update-types: ["minor", "patch"]
-    # Major versions are left ungrouped so each gets its own PR for review,
-    # since they usually need code or config changes (e.g. ESLint 9, Vite 6).
+    # Other major versions stay ungrouped so each gets its own PR for review,
+    # since they usually need code or config changes (e.g. ESLint 9).
 
   # GitHub Actions used in .github/workflows (ci.yml, deploy.yml)
   - package-ecosystem: "github-actions"
