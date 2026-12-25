@@ -160,4 +160,15 @@ export const christmasQuizzes: HolidayQuiz[] = [
     question: 'Which month does Christmas Day fall in?',
     answer: 'December',
   },
+  {
+    id: 29,
+    question: 'Why is the day after Christmas called Boxing Day?',
+    options: [
+      'From the boxes of gifts given to servants and the poor',
+      'From boxing matches held every 26 December',
+      'From the boxes Christmas decorations come in',
+      'From the boxing gloves given as Christmas presents',
+    ],
+    answer: 'From the boxes of gifts given to servants and the poor',
+  },
 ];

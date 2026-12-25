@@ -92,4 +92,9 @@ export const christmasFacts: HolidayFact[] = [
     text: 'The North Pole has a dedicated postal code in Canada: H0H 0H0!',
     country: 'Canada',
   },
+  {
+    id: 19,
+    text: 'Boxing Day on 26 December is named after the "Christmas boxes" of gifts and money given to servants, tradespeople and the poor - nothing to do with the sport of boxing!',
+    country: 'United Kingdom',
+  },
 ];
