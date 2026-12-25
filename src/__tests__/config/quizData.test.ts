@@ -5,7 +5,7 @@ import type { HolidayConfig } from '../../config/holiday.types';
 
 const configs: Array<[string, HolidayConfig, number]> = [
   ['easter', easterConfig, 27],
-  ['christmas', christmasConfig, 28],
+  ['christmas', christmasConfig, 29],
 ];
 
 describe.each(configs)('%s quiz data', (_name, config, expectedCount) => {
