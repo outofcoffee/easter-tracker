@@ -1,6 +1,7 @@
 import { useTracker } from '../../hooks/useTracker';
 import { formatNumber } from '../../utils/basketCalculator';
 import { holidayMessages, holidayColors, holidayIncomingItems } from '../../config';
+import AutoFitText from '../UI/AutoFitText';
 
 const ProgressTracker = () => {
   const { itemsDelivered, completionPercentage, currentPosition } = useTracker();
@@ -25,7 +26,7 @@ const ProgressTracker = () => {
             className="text-2xl font-bold counter-value"
             style={{ color: holidayColors.primary }}
           >
-            {formatNumber(itemsDelivered)}
+            <AutoFitText>{formatNumber(itemsDelivered)}</AutoFitText>
           </p>
         </div>
 
@@ -35,10 +36,12 @@ const ProgressTracker = () => {
               {holidayIncomingItems.label}
             </p>
             <p
-              className="text-2xl font-bold"
+              className="text-2xl font-bold counter-value"
               style={{ color: holidayColors.highlight }}
             >
-              {formatNumber(Math.floor(itemsDelivered / holidayIncomingItems.itemsPerDelivery))}
+              <AutoFitText>
+                {formatNumber(Math.floor(itemsDelivered / holidayIncomingItems.itemsPerDelivery))}
+              </AutoFitText>
             </p>
           </div>
         ) : (
