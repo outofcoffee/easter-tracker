@@ -102,7 +102,7 @@ const OffSeasonCharacter = () => {
           {comeBackMessage}
         </div>
 
-        {/* Fun Fact */}
+        {/* Fact */}
         <div className="mt-10">
           <div className="glass-card p-6 max-w-lg mx-auto text-left">
             <h3
@@ -110,7 +110,7 @@ const OffSeasonCharacter = () => {
               style={{ color: holidayColors.dark }}
             >
               <span className="text-xl">💡</span>
-              Fun Fact
+              Fact
             </h3>
             <p className="text-gray-600 leading-relaxed">{holidayMessages.sleepingFunFact}</p>
           </div>

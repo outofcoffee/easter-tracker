@@ -19,12 +19,14 @@ export {
   holidaySleepingDecorations,
   holidayFacts,
   holidayJokes,
+  holidayQuizzes,
   holidayItemsDeliveredName,
   holidayPeoplePerItem,
   getRandomFact,
   getFactForCountry,
   getRandomJoke,
+  getRandomQuiz,
 } from './holidays';
 
 // Export types
-export type { HolidayConfig, HolidayFact, HolidayJoke } from './holiday.types';
+export type { HolidayConfig, HolidayFact, HolidayJoke, HolidayQuiz } from './holiday.types';

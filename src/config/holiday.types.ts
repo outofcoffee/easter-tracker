@@ -24,6 +24,19 @@ export interface HolidayJoke {
 }
 
 /**
+ * A child-friendly quiz question about the holiday.
+ * When `options` is present the question is multiple choice and `answer`
+ * must match one of the options exactly; otherwise it is an open question
+ * whose answer is revealed on demand.
+ */
+export interface HolidayQuiz {
+  id: number;
+  question: string;
+  answer: string;
+  options?: string[];
+}
+
+/**
  * Configuration for delivery items that the character drops
  */
 export interface DeliveryItemConfig {
@@ -103,6 +116,9 @@ export interface HolidayMessages {
 
   // Joke section
   jokeTitle: string;
+
+  // Quiz section
+  quizTitle: string;
 
   // Post-visit interactive question (optional)
   postVisitQuestion?: {
@@ -283,6 +299,11 @@ export interface HolidayConfig {
    * Holiday jokes (child-friendly)
    */
   jokes: HolidayJoke[];
+
+  /**
+   * Holiday quiz questions (child-friendly, multiple choice or open answer)
+   */
+  quizzes: HolidayQuiz[];
 
   /**
    * Items delivered label (e.g., "Baskets" for Easter, "Presents" for Christmas)

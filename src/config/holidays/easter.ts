@@ -1,4 +1,7 @@
 import { HolidayConfig } from '../holiday.types';
+import { easterFacts } from './easter.facts';
+import { easterJokes } from './easter.jokes';
+import { easterQuizzes } from './easter.quizzes';
 
 /**
  * Easter Bunny Tracker Configuration
@@ -63,10 +66,13 @@ export const easterConfig: HolidayConfig = {
     footerDescription: "This is a fun educational project tracking the Easter Bunny's journey.",
 
     // Fun fact section
-    funFactTitle: 'Easter Fun Fact',
+    funFactTitle: 'Easter Fact',
 
     // Joke section
     jokeTitle: 'Easter Joke',
+
+    // Quiz section
+    quizTitle: 'Easter Quiz',
 
     // Post-visit interactive question
     postVisitQuestion: {
@@ -140,194 +146,11 @@ export const easterConfig: HolidayConfig = {
     accentEmoji: '🥕',
   },
 
-  facts: [
-    {
-      id: 1,
-      text: 'The Easter Bunny tradition began in Germany in the 1700s.',
-    },
-    {
-      id: 2,
-      text: 'The largest Easter egg ever made was over 7.5 metres tall and weighed over 3,600 kilogrammes!',
-    },
-    {
-      id: 3,
-      text: 'The UK consumes more than 80 million chocolate Easter eggs annually.',
-    },
-    {
-      id: 4,
-      text: 'In Sweden, children dress up as Easter witches and go door-to-door for treats!',
-      country: 'Sweden',
-    },
-    {
-      id: 5,
-      text: 'The White House Easter Egg Roll has been a tradition since 1878.',
-      country: 'United States',
-    },
-    {
-      id: 6,
-      text: 'In Norway, Easter is a popular time for reading crime novels - it\'s called "Påskekrim".',
-      country: 'Norway',
-    },
-    {
-      id: 7,
-      text: 'In Finland, children plant grass seeds in small pots to symbolise new life and the coming of spring.',
-      country: 'Finland',
-    },
-    {
-      id: 8,
-      text: 'The Easter Bunny delivers decorated eggs and chocolate to children while they sleep the night before Easter.',
-    },
-    {
-      id: 9,
-      text: 'In Australia, they have the Easter Bilby instead of the Easter Bunny!',
-      country: 'Australia',
-    },
-    {
-      id: 10,
-      text: "Easter Island isn't named for the holiday - it was discovered by a Dutch explorer on Easter Sunday 1722.",
-    },
-    {
-      id: 11,
-      text: 'In France, church bells are said to fly to Rome on Good Friday and return on Easter Sunday dropping chocolates for children.',
-      country: 'France',
-    },
-    {
-      id: 12,
-      text: 'The tradition of Easter eggs comes from the ancient idea that eggs represent new life and rebirth.',
-    },
-    {
-      id: 13,
-      text: 'In Brazil, they make straw dolls to represent Judas and throw them in the street for children to beat up!',
-      country: 'Brazil',
-    },
-    {
-      id: 14,
-      text: 'Easter is named after Eostre, the ancient Anglo-Saxon goddess of spring.',
-    },
-    {
-      id: 15,
-      text: 'In the UK, there is a custom of rolling decorated eggs down hills on Easter Monday.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 16,
-      text: 'Hot cross buns are traditionally eaten on Good Friday in the UK.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 17,
-      text: 'Simnel cake, a fruit cake with layers of marzipan, is a traditional Easter treat in the UK with 11 marzipan balls.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 18,
-      text: 'The world\'s largest Easter egg hunt took place in London in 2012, with over 12,000 participants searching for eggs!',
-      country: 'United Kingdom',
-    },
-    {
-      id: 19,
-      text: 'In Scotland, Easter egg painting competitions and egg rolling events are popular community traditions.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 20,
-      text: "The British royal family traditionally attends Easter service at St George's Chapel in Windsor Castle.",
-      country: 'United Kingdom',
-    },
-    {
-      id: 21,
-      text: "In Greece, eggs are dyed red and people play a game called tsougrisma, cracking their eggs against each other's.",
-      country: 'Greece',
-    },
-    {
-      id: 22,
-      text: 'In Greece, traditional Easter bread called tsoureki is baked with red-dyed eggs nestled in the dough.',
-      country: 'Greece',
-    },
-    {
-      id: 23,
-      text: 'On the Greek island of Corfu, people throw clay pots from their balconies on Easter Saturday!',
-      country: 'Greece',
-    },
-  ],
+  facts: easterFacts,
 
-  jokes: [
-    {
-      id: 1,
-      question: 'Why did the Easter Bunny hide?',
-      answer: "Because he was a little chicken!",
-    },
-    {
-      id: 2,
-      question: 'What do you call a rabbit with fleas?',
-      answer: 'Bugs Bunny!',
-    },
-    {
-      id: 3,
-      question: 'How does the Easter Bunny stay in shape?',
-      answer: 'Lots of eggs-ercise!',
-    },
-    {
-      id: 4,
-      question: 'What kind of music does the Easter Bunny like?',
-      answer: 'Hip hop!',
-    },
-    {
-      id: 5,
-      question: 'Why was the Easter Bunny so upset?',
-      answer: 'He was having a bad hare day!',
-    },
-    {
-      id: 6,
-      question: 'What do you call a line of rabbits walking backwards?',
-      answer: 'A receding hare-line!',
-    },
-    {
-      id: 7,
-      question: 'How do you catch a unique rabbit?',
-      answer: 'Unique up on it!',
-    },
-    {
-      id: 8,
-      question: "What's the Easter Bunny's favourite type of story?",
-      answer: 'A cotton tale!',
-    },
-    {
-      id: 9,
-      question: 'Why did the Easter egg hide?',
-      answer: 'Because it was a little chicken!',
-    },
-    {
-      id: 10,
-      question: 'What do you call a mischievous egg?',
-      answer: 'A practical yolker!',
-    },
-    {
-      id: 11,
-      question: 'What happened to the Easter Bunny at school?',
-      answer: 'He was egg-spelled!',
-    },
-    {
-      id: 12,
-      question: "What's the best way to send a letter to the Easter Bunny?",
-      answer: 'By hare mail!',
-    },
-    {
-      id: 13,
-      question: 'Why do we paint Easter eggs?',
-      answer: "Because it's easier than wallpapering them!",
-    },
-    {
-      id: 14,
-      question: "What's the Easter Bunny's favourite sport?",
-      answer: 'Basket-ball!',
-    },
-    {
-      id: 15,
-      question: 'What do you call Easter when you go pranking?',
-      answer: 'Pranks-ter!',
-    },
-  ],
+  jokes: easterJokes,
+
+  quizzes: easterQuizzes,
 
   itemsDeliveredName: 'Baskets',
   peoplePerItem: 4,
