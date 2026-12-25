@@ -6,17 +6,23 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      # Peer-coupled families must move together on majors: Dependabot opens
-      # each major PR independently against main, so a lone react/react-dom/
-      # vite bump fails `npm ci` with ERESOLVE against the current pins.
-      # Scoped to majors only, so minors/patches still flow into the broad
-      # groups below and no dependency matches two groups for one update type.
+      # Peer-coupled families must move together or `npm ci` fails with
+      # ERESOLVE against the current pins: Dependabot opens each PR
+      # independently against main. react/vite families are scoped to majors;
+      # eslint-family also takes minors because a 0.x "minor" can carry a
+      # breaking peer change (eslint-plugin-react-refresh 0.4 -> 0.5 dropped
+      # eslint 8). Groups are evaluated top-down, first match wins, so the
+      # families sit above the broad groups: family minors route here,
+      # family patches fall through to the broad groups.
       react-family:
         patterns: ["react", "react-dom", "react-leaflet", "@types/react", "@types/react-dom"]
         update-types: ["major"]
       vite-family:
         patterns: ["vite", "@vitejs/plugin-react", "vitest", "@vitest/coverage-v8"]
         update-types: ["major"]
+      eslint-family:
+        patterns: ["eslint", "@typescript-eslint/eslint-plugin", "@typescript-eslint/parser", "eslint-plugin-react-hooks", "eslint-plugin-react-refresh"]
+        update-types: ["major", "minor"]
       # Bundle routine production bumps into one PR
       production-dependencies:
         dependency-type: "production"
@@ -26,7 +32,7 @@ updates:
         dependency-type: "development"
         update-types: ["minor", "patch"]
     # Other major versions stay ungrouped so each gets its own PR for review,
-    # since they usually need code or config changes (e.g. ESLint 9).
+    # since they usually need code or config changes (e.g. tailwindcss 4).
 
   # GitHub Actions used in .github/workflows (ci.yml, deploy.yml)
   - package-ecosystem: "github-actions"
