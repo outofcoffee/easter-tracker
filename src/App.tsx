@@ -6,17 +6,12 @@ import ProgressTracker from './components/ProgressTracker/ProgressTracker';
 import LocationInfo from './components/LocationInfo/LocationInfo';
 import DebugInfo from './components/UI/DebugInfo';
 import OffSeasonCharacter from './components/UI/OffSeasonCharacter';
-import CountdownRing from './components/UI/CountdownRing';
+import ContentCard from './components/UI/ContentCard';
 import type { PausedSnapshot } from './components/UI/CountdownRing';
 import { useTracker } from './hooks/useTracker';
-import { getRandomFact, getRandomJoke, holidayMessages, holidayColors, holidaySleepingDecorations } from './config';
-import type { HolidayFact, HolidayJoke } from './config';
-
-type ContentItem =
-  | { type: 'fact'; content: HolidayFact }
-  | { type: 'joke'; content: HolidayJoke };
-
-const SWAP_MS = 30000;
+import { getRandomFact, holidayMessages, holidayColors, holidaySleepingDecorations } from './config';
+import { nextContentItem, SWAP_MS } from './utils/contentRotation';
+import type { ContentItem } from './utils/contentRotation';
 
 function App() {
   const { currentPosition, isHolidayDay } = useTracker();
@@ -40,20 +35,16 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Alternate between facts and jokes every 30s. Revealing a joke answer
-  // restarts the countdown so the answer gets a full interval of reading time.
-  // The deadline drives both the swap and the countdown ring so they stay
-  // in sync; handlers move the deadline on reveal/resume, and while paused
-  // the remaining time is frozen in pausedInfo and no timer is scheduled.
+  // Rotate fact → joke → quiz every 30s. Revealing an answer restarts the
+  // countdown so it gets a full interval of reading time. The deadline drives
+  // both the swap and the countdown ring so they stay in sync; handlers move
+  // the deadline on reveal/resume, and while paused the remaining time is
+  // frozen in pausedInfo and no timer is scheduled.
   useEffect(() => {
     if (pausedInfo) return;
     const delay = Math.max(0, deadline - Date.now());
     const timeout = setTimeout(() => {
-      if (currentContent.type === 'fact') {
-        setCurrentContent({ type: 'joke', content: getRandomJoke() });
-      } else {
-        setCurrentContent({ type: 'fact', content: getRandomFact() });
-      }
+      setCurrentContent(nextContentItem(currentContent));
       setShowAnswer(false);
       setDeadline(Date.now() + SWAP_MS);
     }, delay);
@@ -205,53 +196,15 @@ function App() {
 
             {/* Info Cards Grid — becomes a fixed-width scrollable column beside the map */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 compact-landscape:flex compact-landscape:flex-col compact-landscape:w-[428px] compact-landscape:shrink-0 compact-landscape:min-h-0 compact-landscape:overflow-y-auto compact-landscape:p-6 compact-landscape:[&>*]:shrink-0">
-              {/* Fun Fact / Joke Card */}
-              <div
-                className="glass-card p-6 fact-card compact-landscape:p-4"
-                style={
-                  {
-                    '--fact-accent': holidayColors.primary,
-                  } as React.CSSProperties
-                }
-              >
-                <CountdownRing
-                  deadline={deadline}
-                  totalDuration={SWAP_MS}
-                  pausedInfo={pausedInfo}
-                  color={holidayColors.primary}
-                  onToggle={togglePause}
-                />
-                <h2
-                  className="text-xl font-title font-semibold mb-4 flex items-center gap-2 pr-10"
-                  style={{ color: holidayColors.dark }}
-                >
-                  <span className="text-2xl">{currentContent.type === 'fact' ? '💡' : '😄'}</span>
-                  {currentContent.type === 'fact' ? holidayMessages.funFactTitle : holidayMessages.jokeTitle}
-                </h2>
-                {currentContent.type === 'fact' ? (
-                  <p className="text-gray-700 leading-relaxed italic">{currentContent.content.text}</p>
-                ) : (
-                  <div className="space-y-3">
-                    <p className="text-gray-700 leading-relaxed font-medium">{currentContent.content.question}</p>
-                    {showAnswer ? (
-                      <p className="text-gray-700 leading-relaxed italic" style={{ color: holidayColors.primary }}>
-                        {currentContent.content.answer}
-                      </p>
-                    ) : (
-                      <button
-                        onClick={handleReveal}
-                        className="text-sm px-4 py-2 rounded-lg transition-colors"
-                        style={{
-                          backgroundColor: holidayColors.primary,
-                          color: 'white',
-                        }}
-                      >
-                        Reveal Answer
-                      </button>
-                    )}
-                  </div>
-                )}
-              </div>
+              {/* Fact / Joke / Quiz Card */}
+              <ContentCard
+                content={currentContent}
+                showAnswer={showAnswer}
+                onReveal={handleReveal}
+                deadline={deadline}
+                pausedInfo={pausedInfo}
+                onTogglePause={togglePause}
+              />
 
               {/* Location Card */}
               <LocationInfo />

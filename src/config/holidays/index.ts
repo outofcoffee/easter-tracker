@@ -11,7 +11,7 @@
  * If not specified, defaults to 'easter'.
  */
 
-import { HolidayConfig, HolidayFact, HolidayJoke } from '../holiday.types';
+import { HolidayConfig, HolidayFact, HolidayJoke, HolidayQuiz } from '../holiday.types';
 import { easterConfig } from './easter';
 import { christmasConfig } from './christmas';
 
@@ -52,6 +52,7 @@ export const {
   sleepingDecorations: holidaySleepingDecorations,
   facts: holidayFacts,
   jokes: holidayJokes,
+  quizzes: holidayQuizzes,
   itemsDeliveredName: holidayItemsDeliveredName,
   peoplePerItem: holidayPeoplePerItem,
 } = holidayConfig;
@@ -86,5 +87,13 @@ export const getRandomJoke = (): HolidayJoke => {
   return holidayJokes[randomIndex];
 };
 
+/**
+ * Get a random quiz question from the holiday quizzes
+ */
+export const getRandomQuiz = (): HolidayQuiz => {
+  const randomIndex = Math.floor(Math.random() * holidayQuizzes.length);
+  return holidayQuizzes[randomIndex];
+};
+
 // Re-export types
-export type { HolidayConfig, HolidayFact, HolidayJoke } from '../holiday.types';
+export type { HolidayConfig, HolidayFact, HolidayJoke, HolidayQuiz } from '../holiday.types';

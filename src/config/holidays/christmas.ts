@@ -1,4 +1,7 @@
 import { HolidayConfig } from '../holiday.types';
+import { christmasFacts } from './christmas.facts';
+import { christmasJokes } from './christmas.jokes';
+import { christmasQuizzes } from './christmas.quizzes';
 
 /**
  * Santa Tracker Configuration
@@ -64,10 +67,13 @@ export const christmasConfig: HolidayConfig = {
     footerDescription: "This is a fun educational project tracking Santa's journey.",
 
     // Fun fact section
-    funFactTitle: 'Christmas Fun Fact',
+    funFactTitle: 'Christmas Fact',
 
     // Joke section
     jokeTitle: 'Christmas Joke',
+
+    // Quiz section
+    quizTitle: 'Christmas Quiz',
 
     // Post-visit interactive question
     postVisitQuestion: {
@@ -157,179 +163,11 @@ export const christmasConfig: HolidayConfig = {
     accentEmoji: '⭐',
   },
 
-  facts: [
-    {
-      id: 1,
-      text: 'Children around the world leave treats for Santa - milk and cookies in the US, mince pies in the UK, and rice porridge in Scandinavia.',
-    },
-    {
-      id: 2,
-      text: 'In Sweden, families watch Donald Duck cartoons on Christmas Eve - a tradition since 1959.',
-      country: 'Sweden',
-    },
-    {
-      id: 3,
-      text: 'NORAD has been tracking Santa since 1955 when a Sears ad accidentally printed NORAD\'s phone number!',
-      country: 'United States',
-    },
-    {
-      id: 4,
-      text: 'In Norway, people hide their brooms on Christmas Eve to prevent witches from stealing them.',
-      country: 'Norway',
-    },
-    {
-      id: 5,
-      text: 'In Finland, Santa Claus is called Joulupukki and is said to live in Korvatunturi, Lapland.',
-      country: 'Finland',
-    },
-    {
-      id: 6,
-      text: 'In Australia, Santa often arrives by boat or surfboard due to the summer weather!',
-      country: 'Australia',
-    },
-    {
-      id: 7,
-      text: 'The largest Christmas stocking measured 51.35 metres long and was made in Italy.',
-    },
-    {
-      id: 8,
-      text: 'In France, children leave their shoes by the fireplace for Père Noël to fill with gifts.',
-      country: 'France',
-    },
-    {
-      id: 9,
-      text: 'In Brazil, Papai Noel is said to live in Greenland and arrives through the window.',
-      country: 'Brazil',
-    },
-    {
-      id: 10,
-      text: 'The Royal Mail in the UK receives hundreds of thousands of letters to Santa every year.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 11,
-      text: 'Christmas crackers were invented in London by Tom Smith in 1847.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 12,
-      text: 'The tradition of the Christmas tree came to the UK from Germany via Prince Albert in 1841.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 13,
-      text: 'In Scotland, the first-footer tradition says the first person through the door after midnight brings luck.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 14,
-      text: 'The Queen\'s Christmas broadcast has been a tradition since 1932.',
-      country: 'United Kingdom',
-    },
-    {
-      id: 15,
-      text: 'In Greece, gifts are exchanged on January 1st when St. Basil brings presents.',
-      country: 'Greece',
-    },
-    {
-      id: 16,
-      text: 'Greeks traditionally bake Vasilopita, a New Year\'s cake with a hidden coin for good luck.',
-      country: 'Greece',
-    },
-    {
-      id: 17,
-      text: 'In Japan, eating KFC on Christmas is a popular tradition that started in 1974!',
-      country: 'Japan',
-    },
-    {
-      id: 18,
-      text: 'In Germany, children often receive their gifts on December 24th from the Christkind (Christ Child).',
-      country: 'Germany',
-    },
-    {
-      id: 19,
-      text: 'The North Pole has a dedicated postal code in Canada: H0H 0H0!',
-      country: 'Canada',
-    },
-  ],
+  facts: christmasFacts,
 
-  jokes: [
-    {
-      id: 1,
-      question: 'What do you call an obnoxious reindeer?',
-      answer: 'Rude-olph!',
-    },
-    {
-      id: 2,
-      question: 'What do elves learn in school?',
-      answer: 'The elf-abet!',
-    },
-    {
-      id: 3,
-      question: 'What do you get when you cross a snowman with a vampire?',
-      answer: 'Frostbite!',
-    },
-    {
-      id: 4,
-      question: 'Why was the snowman looking through the carrots?',
-      answer: 'He was picking his nose!',
-    },
-    {
-      id: 5,
-      question: 'What do snowmen eat for breakfast?',
-      answer: 'Frosted Flakes!',
-    },
-    {
-      id: 6,
-      question: 'Why does Santa go down chimneys?',
-      answer: "Because it soots him!",
-    },
-    {
-      id: 7,
-      question: "What's the best thing to put into a Christmas cake?",
-      answer: 'Your teeth!',
-    },
-    {
-      id: 8,
-      question: 'What do you call a cat on the beach at Christmas?',
-      answer: 'Sandy Claws!',
-    },
-    {
-      id: 9,
-      question: 'Why did the Christmas tree go to the barber?',
-      answer: 'It needed to be trimmed!',
-    },
-    {
-      id: 10,
-      question: 'What falls at the North Pole but never gets hurt?',
-      answer: 'Snow!',
-    },
-    {
-      id: 11,
-      question: "What's every parent's favourite Christmas carol?",
-      answer: 'Silent Night!',
-    },
-    {
-      id: 12,
-      question: 'What do you call a broke Santa?',
-      answer: 'Saint Nickel-less!',
-    },
-    {
-      id: 13,
-      question: 'Why is Christmas just like a day at the office?',
-      answer: 'You do all the work and the fat guy in the suit gets all the credit!',
-    },
-    {
-      id: 14,
-      question: 'What nationality is Santa Claus?',
-      answer: 'North Polish!',
-    },
-    {
-      id: 15,
-      question: "What's a snowman's favourite drink?",
-      answer: 'Iced tea!',
-    },
-  ],
+  jokes: christmasJokes,
+
+  quizzes: christmasQuizzes,
 
   itemsDeliveredName: 'Presents',
   peoplePerItem: 3,
