@@ -133,7 +133,7 @@ export const getCurrentTime = ((): GetCurrentTimeFunction => {
       try {
         mockTimeString = import.meta.env.VITE_MOCK_TIME;
         mockDateString = import.meta.env.VITE_MOCK_DATE;
-      } catch (e) {
+      } catch {
         // No mock values available
       }
     }
@@ -297,7 +297,7 @@ export const getGlobalHolidayProgress = (): number => {
   const currentYear = now.getFullYear();
 
   // Try this year's holiday
-  let holidayDateValue = getHolidayDate(currentYear);
+  const holidayDateValue = getHolidayDate(currentYear);
   let start = getGlobalHolidayStart(holidayDateValue);
   let end = getGlobalHolidayEnd(holidayDateValue);
 
@@ -310,7 +310,6 @@ export const getGlobalHolidayProgress = (): number => {
     if (now >= prevStart && now <= prevEnd) {
       start = prevStart;
       end = prevEnd;
-      holidayDateValue = previousHoliday;
     }
   }
 
@@ -323,7 +322,6 @@ export const getGlobalHolidayProgress = (): number => {
     if (now >= nextStart && now <= nextEnd) {
       start = nextStart;
       end = nextEnd;
-      holidayDateValue = nextHoliday;
     }
   }
 

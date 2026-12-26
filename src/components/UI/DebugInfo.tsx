@@ -38,7 +38,7 @@ const DebugInfo = () => {
       if (isViteDebug || isDev || hasDebugParam) {
         logger.debug('Debug panel initialized');
       }
-    } catch (e) {
+    } catch {
       setShowDebug(false);
     }
   }, []);
