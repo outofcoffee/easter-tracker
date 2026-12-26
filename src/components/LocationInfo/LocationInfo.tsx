@@ -58,7 +58,7 @@ const LocationInfo = () => {
         setTreatChoice(saved);
         setShowResponse(true);
       }
-    } catch (error) {
+    } catch {
       // localStorage unavailable, silently continue without persistence
       logger.debug('localStorage unavailable for treat choice');
     }
@@ -73,7 +73,7 @@ const LocationInfo = () => {
       const year = new Date().getFullYear();
       const storageKey = `holiday-treat-choice-${holidayConfig.id}-${year}`;
       localStorage.setItem(storageKey, choice);
-    } catch (error) {
+    } catch {
       // localStorage unavailable, choice just won't persist
       logger.debug('Could not save treat choice to localStorage');
     }
@@ -97,7 +97,7 @@ const LocationInfo = () => {
             setPermissionStatus(status.state);
           });
         }
-      } catch (error) {
+      } catch {
         if (process.env.NODE_ENV === 'development') {
           logger.debug('Error checking permission status');
         }
