@@ -31,7 +31,13 @@ function stubAudioContext() {
       return Promise.resolve();
     }),
   };
-  const AudioContextMock = vi.fn(() => context);
+  // Regular function (not an arrow): the app calls `new AudioContext()`, and
+  // vitest 5 no longer adopts an arrow implementation's return value when the
+  // mock is constructed. A function returning an object keeps `new` yielding
+  // the stub context on both old and new vitest.
+  const AudioContextMock = vi.fn(function () {
+    return context;
+  });
   vi.stubGlobal('AudioContext', AudioContextMock);
   return { AudioContextMock, context, source, gain };
 }

@@ -10,7 +10,7 @@ interface AudioGraph {
 }
 
 export interface BackingTrackController {
-  audioRef: RefObject<HTMLAudioElement>;
+  audioRef: RefObject<HTMLAudioElement | null>;
   isPlaying: boolean;
   hasError: boolean;
   togglePlayback: () => Promise<void>;
