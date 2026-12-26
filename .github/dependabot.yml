@@ -6,31 +6,34 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      # Peer-coupled families must move together or `npm ci` fails with
-      # ERESOLVE against the current pins: Dependabot opens each PR
-      # independently against main. react/vite families are scoped to majors;
-      # eslint-family also takes minors because a 0.x "minor" can carry a
-      # breaking peer change (eslint-plugin-react-refresh 0.4 -> 0.5 dropped
-      # eslint 8). Groups are evaluated top-down, first match wins, so the
-      # families sit above the broad groups: family minors route here,
-      # family patches fall through to the broad groups.
+      # Peer-coupled families move together at EVERY update type: peer
+      # constraints bind on minors and patches too (eslint-plugin-react-refresh
+      # 0.4 -> 0.5 dropped eslint 8 in a "minor"; react-dom 18.3.x tightened
+      # its react peer range). Every family member is excluded from the broad
+      # groups below so each dependency matches exactly one group — without
+      # the exclusions the broad dependency-type groups mark all deps as
+      # handled first and the families are skipped (Dependabot job log:
+      # "Skipping react-dom in group react-family as it has already been
+      # handled by a previous group").
       react-family:
         patterns: ["react", "react-dom", "react-leaflet", "@types/react", "@types/react-dom"]
-        update-types: ["major"]
+        update-types: ["major", "minor", "patch"]
       vite-family:
         patterns: ["vite", "@vitejs/plugin-react", "vitest", "@vitest/coverage-v8"]
-        update-types: ["major"]
+        update-types: ["major", "minor", "patch"]
       eslint-family:
         patterns: ["eslint", "@typescript-eslint/eslint-plugin", "@typescript-eslint/parser", "eslint-plugin-react-hooks", "eslint-plugin-react-refresh"]
-        update-types: ["major", "minor"]
-      # Bundle routine production bumps into one PR
+        update-types: ["major", "minor", "patch"]
+      # Bundle routine production bumps into one PR (family members excluded)
       production-dependencies:
         dependency-type: "production"
         update-types: ["minor", "patch"]
-      # Bundle routine dev tooling bumps (build, test, lint, CSS) into one PR
+        exclude-patterns: ["react", "react-dom", "react-leaflet"]
+      # Bundle routine dev tooling bumps into one PR (family members excluded)
       development-dependencies:
         dependency-type: "development"
         update-types: ["minor", "patch"]
+        exclude-patterns: ["vite", "@vitejs/plugin-react", "vitest", "@vitest/coverage-v8", "eslint", "@typescript-eslint/eslint-plugin", "@typescript-eslint/parser", "eslint-plugin-react-hooks", "eslint-plugin-react-refresh", "@types/react", "@types/react-dom"]
     # Other major versions stay ungrouped so each gets its own PR for review,
     # since they usually need code or config changes (e.g. tailwindcss 4).
 
